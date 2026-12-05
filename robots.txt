@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://halk56855.github.io/nexus-arcade-hub/sitemap.xml
