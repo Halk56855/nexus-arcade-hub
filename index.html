@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">نيكسوس أركيد | منصة الألعاب والمتجر والدفع الفوري</title>
+  <meta name="description" data-i18n="metaDesc" content="منصة نيكسوس للألعاب: 24 لعبة مجانية ومشهورة ومجنونة، متجر أسلحة ومركبات، حسابات لاعبين، ودفع فوري عبر بنفت والبطاقات البنكية." />
+  <meta name="keywords" content="ألعاب أونلاين, النباتات ضد الزومبي, سونيك, Sonic 1, Sonic 2, Sonic 3, Sonic CD, ألعاب متصفح, بنفت, BenefitPay, Nexus Arcade" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="bingbot" content="index, follow" />
+  <link rel="canonical" id="canonicalLink" href="https://halk56855.github.io/nexus-arcade-hub/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nexus Arcade Hub | منصة نيكسوس للألعاب" />
+  <meta property="og:description" content="24 لعبة متنوعة ومشهورة، متجر رقمي، نظام حسابات، وشحن فوري عبر بنفت." />
+  <meta property="og:url" content="https://halk56855.github.io/nexus-arcade-hub/" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Nexus Arcade Hub - نيكسوس أركيد",
+    "url": "https://halk56855.github.io/nexus-arcade-hub/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web Browser",
+    "inLanguage": ["ar", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BHD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0f172a;
+      --bg-card-2: #162038;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --gold: #facc15;
+      --gem: #22d3ee;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #131f3a 0%, var(--bg-main) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border-color: transparent;
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      color: #111;
+      border: none;
+    }
+
+    .btn.success {
+      background: var(--success);
+      color: #06210e;
+      border: none;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+    }
+
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .pill.coins { color: var(--gold); }
+    .pill.gems { color: var(--gem); }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    input, select, textarea {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .games-grid, .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.famous {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .stage-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #gameViewport {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 280px;
+    }
+
+    canvas {
+      background: #060a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 100%;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .iban-box {
+      background: #060d1b;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .iban-code {
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      word-break: break-all;
+      margin: 6px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 12px;
+      z-index: 100;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .sonic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pvz-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 44px);
+      gap: 4px;
+      background: #14532d;
+      padding: 8px;
+      border-radius: 10px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .pvz-cell {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pvz-cell:nth-child(even) {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchTab('games')">
+        <span>🎮</span>
+        <span data-i18n="brandName">نيكسوس أركيد</span>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="btn active" data-tab="games" onclick="switchTab('games')" data-i18n="navGames">الألعاب (24)</button>
+        <button class="btn" data-tab="store" onclick="switchTab('store')" data-i18n="navStore">المتجر والحقيبة</button>
+        <button class="btn" data-tab="wallet" onclick="switchTab('wallet')" data-i18n="navWallet">المحفظة وبنفت</button>
+        <button class="btn" data-tab="account" onclick="switchTab('account')" data-i18n="navAccount">الحساب</button>
+      </div>
+
+      <div class="wallet-bar">
+        <span class="pill coins">🪙 <span id="uiCoins">500</span></span>
+        <span class="pill gems">💎 <span id="uiGems">50</span></span>
+        <span class="pill" id="uiUserBadge">Guest</span>
+        <button class="btn" id="langToggleBtn" onclick="toggleLanguage()">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- GAMES SECTION -->
+    <section id="sec-games" class="section active">
+      <div class="hero">
+        <div>
+          <h1 data-i18n="heroTitle">منصة نيكسوس للألعاب الشاملة</h1>
+          <p class="muted" data-i18n="heroSub">العب فوراً واجمع العملات الذهبية لترقية أسلحتك ومركباتك داخل المتجر.</p>
+        </div>
+        <div>
+          <span class="badge famous" data-i18n="equippedBadge">المركبة:</span>
+          <strong id="equippedSummary">Falcon MK1 + Pulse Cannon</strong>
+        </div>
+      </div>
+
+      <div id="activeGameStage" class="stage-box" style="display:none;">
+        <div class="stage-header">
+          <div>
+            <h2 id="activeGameTitle">Game</h2>
+            <small class="muted" id="activeGameDesc"></small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill" id="gameScoreLabel">Score: 0</span>
+            <button class="btn danger" onclick="closeGame()" data-i18n="closeGame">إغلاق</button>
+          </div>
+        </div>
+        <div id="gameViewport"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-group" id="categoryFilters">
+          <button class="btn active" data-cat="all" onclick="setCategory('all', this)" data-i18n="catAll">الكل (24)</button>
+          <button class="btn" data-cat="famous" onclick="setCategory('famous', this)" data-i18n="catFamous">مشهورة وأسطورية</button>
+          <button class="btn" data-cat="weird" onclick="setCategory('weird', this)" data-i18n="catWeird">غريبة ومجنونة</button>
+          <button class="btn" data-cat="classic" onclick="setCategory('classic', this)" data-i18n="catClassic">كلاسيكية</button>
+          <button class="btn" data-cat="puzzle" onclick="setCategory('puzzle', this)" data-i18n="catPuzzle">ذكاء وألغاز</button>
+          <button class="btn" data-cat="arcade" onclick="setCategory('arcade', this)" data-i18n="catArcade">سرعة وحظ</button>
+        </div>
+        <input type="text" id="gameSearch" oninput="renderGames()" placeholder="ابحث عن لعبة..." data-i18n-placeholder="searchPlaceholder" />
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <!-- STORE & INVENTORY SECTION -->
+    <section id="sec-store" class="section">
+      <h2 style="margin-bottom:14px;" data-i18n="storeTitle">المتجر الرقمي وحقيبة المقتنيات</h2>
+      <div class="store-grid" id="storeGrid" style="margin-bottom:24px;"></div>
+
+      <h3 style="margin-bottom:10px;" data-i18n="invTitle">حقيبتي (تجهيز العناصر)</h3>
+      <div class="card" id="inventoryBox"></div>
+    </section>
+
+    <!-- WALLET & BENEFITPAY SECTION -->
+    <section id="sec-wallet" class="section">
+      <div class="two-col">
+        <div class="card">
+          <h2 data-i18n="topupTitle">شحن الجواهر عبر بنفت / BenefitPay</h2>
+          <p class="muted" data-i18n="topupSub">حوّل المبلغ إلى رقم الآيبان أدناه عبر بنفت أو التحويل الفوري، ثم أدخل رقم المرجع لتأكيد الشحن.</p>
+
+          <label style="margin-top:10px;" data-i18n="selectPack">اختر باقة الجواهر:</label>
+          <select id="gemPackSelect" onchange="updatePackInfo()">
+            <option value="100|1.00">100 💎 — 1.00 BHD</option>
+            <option value="350|3.00">350 💎 — 3.00 BHD</option>
+            <option value="800|6.50">800 💎 — 6.50 BHD</option>
+            <option value="2000|15.00">2,000 💎 — 15.00 BHD</option>
+          </select>
+
+          <div class="iban-box">
+            <div class="muted">Al Salam Bank — IBAN (BenefitPay / Fawri+)</div>
+            <div class="iban-code" id="ibanValue">BH67ALSA00458197150000</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:8px;">
+              <button class="btn" onclick="copyIban()" data-i18n="copyIban">نسخ الآيبان</button>
+              <strong style="color:var(--accent);" id="packAmountDisplay">1.00 BHD</strong>
+            </div>
+          </div>
+
+          <label data-i18n="payMethodLabel">طريقة الدفع:</label>
+          <select id="payMethod">
+            <option value="BenefitPay / IBAN">BenefitPay / Fawri+ IBAN</option>
+            <option value="Visa / Mastercard">Visa / Mastercard</option>
+            <option value="Apple Pay">Apple Pay</option>
+            <option value="PayPal">PayPal</option>
+          </select>
+
+          <label style="margin-top:10px;" data-i18n="refLabel">رقم مرجع العملية / إيصال الدفع:</label>
+          <input type="text" id="txRefInput" placeholder="REF-2026-8891" />
+
+          <button class="btn success" style="margin-top:14px;" onclick="confirmTopup()" data-i18n="confirmTopupBtn">تأكيد الدفع وإضافة الجواهر</button>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="convertTitle">تحويل الجواهر إلى عملات ذهبية</h2>
+          <p class="muted" data-i18n="convertSub">كل 10 جواهر تمنحك 100 عملة ذهبية للشراء السريع.</p>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <input type="number" id="convertGemsInput" value="10" min="10" step="10" style="width:120px;" />
+            <button class="btn gold" onclick="convertGemsToCoins()" data-i18n="convertBtn">تحويل الآن</button>
+          </div>
+
+          <h3 style="margin-top:22px; margin-bottom:8px;" data-i18n="txHistoryTitle">سجل العمليات والفواتير</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thType">النوع</th>
+                  <th data-i18n="thMethod">الوسيلة</th>
+                  <th data-i18n="thRef">المرجع</th>
+                  <th data-i18n="thAmount">القيمة</th>
+                </tr>
+              </thead>
+              <tbody id="txHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT SECTION -->
+    <section id="sec-account" class="section">
+      <div class="two-col">
+        <div class="card" id="authCard">
+          <h2 data-i18n="authTitle">إنشاء حساب أو تسجيل الدخول</h2>
+          <p class="muted" data-i18n="authSub">احصل على مكافأة ترحيبية 500 عملة ذهبية + 50 جوهرة عند إنشاء حساب جديد.</p>
+          <label style="margin-top:10px;" data-i18n="usernameLabel">اسم اللاعب:</label>
+          <input type="text" id="authUsername" placeholder="Halk56855" />
+          <label style="margin-top:10px;" data-i18n="passwordLabel">كلمة المرور:</label>
+          <input type="password" id="authPassword" placeholder="••••••••" />
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <button class="btn active" onclick="registerAccount()" data-i18n="registerBtn">إنشاء حساب جديد</button>
+            <button class="btn" onclick="loginAccount()" data-i18n="loginBtn">تسجيل الدخول</button>
+            <button class="btn danger" onclick="logoutAccount()" data-i18n="logoutBtn">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="profileTitle">بيانات الحساب الحالي</h2>
+          <p style="margin-top:8px;"><strong data-i18n="lblPlayer">اللاعب:</strong> <span id="profName">Guest</span></p>
+          <p><strong data-i18n="lblCoins">العملات الذهبية:</strong> <span id="profCoins">500</span></p>
+          <p><strong data-i18n="lblGems">الجواهر:</strong> <span id="profGems">50</span></p>
+          <p><strong data-i18n="lblOwnedCount">عدد المقتنيات:</strong> <span id="profOwned">2</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      ar: {
+        dir: "rtl", lang: "ar",
+        pageTitle: "نيكسوس أركيد | منصة الألعاب والمتجر والدفع الفوري",
+        metaDesc: "منصة نيكسوس للألعاب: 24 لعبة مجانية ومشهورة ومجنونة، متجر أسلحة ومركبات، حسابات لاعبين، ودفع فوري عبر بنفت والبطاقات البنكية.",
+        brandName: "نيكسوس أركيد",
+        navGames: "الألعاب (24)", navStore: "المتجر والحقيبة", navWallet: "المحفظة وبنفت", navAccount: "الحساب",
+        heroTitle: "منصة نيكسوس للألعاب الشاملة",
+        heroSub: "العب فوراً واجمع العملات الذهبية لترقية أسلحتك ومركباتك داخل المتجر.",
+        equippedBadge: "المُجهز:", closeGame: "إغلاق",
+        catAll: "الكل (24)", catFamous: "مشهورة وأسطورية", catWeird: "غريبة ومجنونة",
+        catClassic: "كلاسيكية", catPuzzle: "ذكاء وألغاز", catArcade: "سرعة وحظ",
+        searchPlaceholder: "ابحث عن لعبة...",
+        storeTitle: "المتجر الرقمي وحقيبة المقتنيات", invTitle: "حقيبتي (تجهيز العناصر)",
+        topupTitle: "شحن الجواهر عبر بنفت / BenefitPay",
+        topupSub: "حوّل المبلغ إلى رقم الآيبان أدناه عبر بنفت أو التحويل الفوري، ثم أدخل رقم المرجع لتأكيد الشحن.",
+        selectPack: "اختر باقة الجواهر:", copyIban: "نسخ الآيبان", payMethodLabel: "طريقة الدفع:",
+        refLabel: "رقم مرجع العملية / إيصال الدفع:", confirmTopupBtn: "تأكيد الدفع وإضافة الجواهر",
+        convertTitle: "تحويل الجواهر إلى عملات ذهبية", convertSub: "كل 10 جواهر تمنحك 100 عملة ذهبية للشراء السريع.",
+        convertBtn: "تحويل الآن", txHistoryTitle: "سجل العمليات والفواتير",
+        thType: "النوع", thMethod: "الوسيلة", thRef: "المرجع", thAmount: "القيمة",
+        authTitle: "إنشاء حساب أو تسجيل الدخول",
+        authSub: "احصل على مكافأة ترحيبية 500 عملة ذهبية + 50 جوهرة عند إنشاء حساب جديد.",
+        usernameLabel: "اسم اللاعب:", passwordLabel: "كلمة المرور:",
+        registerBtn: "إنشاء حساب جديد", loginBtn: "تسجيل الدخول", logoutBtn: "تسجيل الخروج",
+        profileTitle: "بيانات الحساب الحالي", lblPlayer: "اللاعب:", lblCoins: "العملات الذهبية:",
+        lblGems: "الجواهر:", lblOwnedCount: "عدد المقتنيات:",
+        buyBtn: "شراء", equipBtn: "تجهيز", equippedBtn: "مُجهز", playBtn: "العب الآن"
+      },
+      en: {
+        dir: "ltr", lang: "en",
+        pageTitle: "Nexus Arcade Hub | Games, Store & Instant Payment",
+        metaDesc: "Nexus Arcade Hub: 24 famous, classic, and weird games, weapons & ships store, player accounts, and BenefitPay / card checkout.",
+        brandName: "Nexus Arcade",
+        navGames: "Games (24)", navStore: "Store & Bag", navWallet: "Wallet & BenefitPay", navAccount: "Account",
+        heroTitle: "Nexus Mega Arcade Hub",
+        heroSub: "Play instantly, earn gold coins, and upgrade your ships and weapons in the store.",
+        equippedBadge: "Equipped:", closeGame: "Close",
+        catAll: "All (24)", catFamous: "Famous & Iconic", catWeird: "Weird & Wild",
+        catClassic: "Classic", catPuzzle: "Puzzle & IQ", catArcade: "Speed & Luck",
+        searchPlaceholder: "Search a game...",
+        storeTitle: "Digital Store & Inventory", invTitle: "My Bag (Equip Items)",
+        topupTitle: "Top Up Gems via BenefitPay / IBAN",
+        topupSub: "Transfer the amount to the IBAN below via BenefitPay or Fawri+, then enter your transfer reference.",
+        selectPack: "Select Gem Pack:", copyIban: "Copy IBAN", payMethodLabel: "Payment Method:",
+        refLabel: "Transfer Reference / Receipt ID:", confirmTopupBtn: "Confirm Payment & Add Gems",
+        convertTitle: "Convert Gems to Gold Coins", convertSub: "Every 10 gems gives you 100 gold coins.",
+        convertBtn: "Convert Now", txHistoryTitle: "Transactions & Invoices",
+        thType: "Type", thMethod: "Method", thRef: "Reference", thAmount: "Amount",
+        authTitle: "Sign Up or Log In",
+        authSub: "Get a 500 Gold Coins + 50 Gems welcome bonus when creating a new account.",
+        usernameLabel: "Player Name:", passwordLabel: "Password:",
+        registerBtn: "Create Account", loginBtn: "Log In", logoutBtn: "Log Out",
+        profileTitle: "Current Account Profile", lblPlayer: "Player:", lblCoins: "Gold Coins:",
+        lblGems: "Gems:", lblOwnedCount: "Owned Items:",
+        buyBtn: "Buy", equipBtn: "Equip", equippedBtn: "Equipped", playBtn: "Play Now"
+      }
+    };
+
+    const GAMES_LIST = [
+      { id: "pvz", cat: "famous", icon: "🌻", ar: "النباتات ضد الزومبي", en: "Plants vs Zombies", descAr: "ازرع عباد الشمس وقاذف البازلاء لصد الزومبي.", descEn: "Plant sunflowers and peashooters to stop zombies." },
+      { id: "sonic", cat: "famous", icon: "🦔", ar: "مجموعة سونيك (1 & 2 & 3 & CD)", en: "Sonic 1 & 2 & 3 & CD Suite", descAr: "تنقل بين أجزاء سونيك الأربعة وسافر عبر الزمن في Sonic CD.", descEn: "Switch across Sonic 1, 2, 3, and Sonic CD time travel." },
+      { id: "mario", cat: "famous", icon: "🍄", ar: "سوبر ماريو: مملكة الفطر", en: "Super Mario Run", descAr: "اقفز فوق الأنابيب واجمع العملات في مملكة الفطر.", descEn: "Jump over pipes and collect coins in Mushroom Kingdom." },
+      { id: "pacman", cat: "famous", icon: "🟡", ar: "باك-مان النيوني", en: "Neon Pac-Man", descAr: "اجمع النقاط وتفادَ الأشباح داخل المتاهة.", descEn: "Eat all pellets and dodge ghosts in the maze." },
+      { id: "fruitninja", cat: "famous", icon: "🍉", ar: "فروت نينجا السايبر", en: "Cyber Fruit Ninja", descAr: "اقطع الفواكه بسرعة واحذر من القنابل.", descEn: "Slice fruits fast and avoid bombs." },
+      { id: "chromedino", cat: "famous", icon: "🦖", ar: "ديناصور كروم الصحراوي", en: "Desert Chrome Dino", descAr: "اقفز فوق الصبار وتجاوز العوائق بأقصى سرعة.", descEn: "Jump over cacti and survive at high speed." },
+
+      { id: "gravflip", cat: "weird", icon: "🌀", ar: "شقلبة الجاذبية المجنونة", en: "Gravity Flip Madness", descAr: "اقلب الجاذبية بين الأرض والسقف لتفادي الفخاخ.", descEn: "Flip gravity between floor and ceiling to dodge traps." },
+      { id: "eyehunter", cat: "weird", icon: "👁️", ar: "صائد العيون الفضائية", en: "Alien Eye Hunter", descAr: "أصب العيون المتحركة قبل أن تختفي.", descEn: "Click moving alien eyes before they vanish." },
+      { id: "vaultcrack", cat: "weird", icon: "🔐", ar: "مخترق الخزنة السرية", en: "Secret Vault Cracker", descAr: "أوقف المؤشر في المنطقة الخضراء لفتح الخزنة.", descEn: "Stop the dial in the green zone to crack the vault." },
+
+      { id: "space", cat: "arcade", icon: "🚀", ar: "حُماة المجرة", en: "Galaxy Defenders", descAr: "تتأثر مباشرة بالمركبة والسلاح المُجهز من حقيبتك.", descEn: "Powered by your equipped ship and weapon from your bag." },
+      { id: "snake", cat: "classic", icon: "🐍", ar: "الثعبان النيوني", en: "Neon Snake", descAr: "اجمع الطعم وتجنب الاصطدام بالجدران أو بنفسك.", descEn: "Eat orbs and avoid walls or your own tail." },
+      { id: "tetris", cat: "classic", icon: "🧱", ar: "تيتريس السايبر", en: "Cyber Tetris", descAr: "رتّب القطع المتساقطة لتكوين صفوف كاملة.", descEn: "Arrange falling blocks to clear complete lines." },
+      { id: "flappy", cat: "classic", icon: "🐦", ar: "طائر السايبر النفاث", en: "Cyber Flappy", descAr: "اعبر بين الأنابيب بأسلوب أركيد سريع.", descEn: "Fly through pipe gaps in classic arcade style." },
+      { id: "brick", cat: "classic", icon: "🏓", ar: "محطم الطوب النيوني", en: "Neon Brick Breaker", descAr: "حطّم جميع الطوب بالكرة النارية.", descEn: "Smash all bricks using your energy ball." },
+      { id: "pong", cat: "classic", icon: "👾", ar: "تنس السايبر (ضد الذكاء)", en: "Cyber Pong vs AI", descAr: "تحدَّ الذكاء الاصطناعي في مباراة تنس سريعة.", descEn: "Challenge the AI in a fast-paced pong match." },
+
+      { id: "g2048", cat: "puzzle", icon: "🔢", ar: "لعبة 2048", en: "2048 Merge", descAr: "ادمج الأرقام المتشابهة للوصول إلى 2048 وأعلى.", descEn: "Merge matching tiles to reach 2048 and beyond." },
+      { id: "xo", cat: "puzzle", icon: "❌", ar: "إكس أو الذكية", en: "Smart Tic-Tac-Toe", descAr: "العب ضد خصم ذكي في شبكة 3×3.", descEn: "Play against a smart opponent on a 3x3 board." },
+      { id: "memory", cat: "puzzle", icon: "🃏", ar: "ذاكرة الرموز السرية", en: "Symbol Memory", descAr: "طابق الأزواج المتشابهة بأقل عدد من المحاولات.", descEn: "Match pairs of symbols in as few moves as possible." },
+      { id: "mines", cat: "puzzle", icon: "💣", ar: "كاسحة الألغام السايبر", en: "Cyber Minesweeper", descAr: "اكشف المربعات الآمنة دون لمس الألغام.", descEn: "Reveal safe tiles without triggering mines." },
+      { id: "simon", cat: "puzzle", icon: "🎛️", ar: "شيفرة الألوان", en: "Color Sequence", descAr: "احفظ تسلسل الألوان وأعد إدخاله بدقة.", descEn: "Memorize and repeat the glowing color sequence." },
+
+      { id: "racer", cat: "arcade", icon: "🏎️", ar: "سباق الطريق السريع", en: "Highway Racer", descAr: "تجاوز السيارات المسرعة على الطريق السريع.", descEn: "Overtake traffic cars on the high-speed highway." },
+      { id: "clicker", cat: "arcade", icon: "⛏️", ar: "جنون النقر والذهب", en: "Gold Clicker Frenzy", descAr: "انقر لجمع الذهب والعملات بأسرع وقت.", descEn: "Click fast to mine gold and earn bonus coins." },
+      { id: "reflex", cat: "arcade", icon: "⚡", ar: "اختبار سرعة البرق", en: "Lightning Reflex", descAr: "اضغط فور تحول الشاشة إلى الأخضر.", descEn: "Click the instant the screen turns green." },
+      { id: "rps", cat: "arcade", icon: "✌️", ar: "حلبة حجرة ورقة مقص", en: "Rock Paper Scissors", descAr: "اختر حركتك واهزم الخصم لكسب العملات.", descEn: "Pick your move and beat the rival for coins." }
+    ];
+
+    const STORE_ITEMS = [
+      { id: "ship_falcon", type: "ship", price: 0, ar: "مركبة فالكون MK1", en: "Falcon MK1 Ship", icon: "🛸" },
+      { id: "ship_viper", type: "ship", price: 300, ar: "مركبة فايبر X9", en: "Viper X9 Interceptor", icon: "🚀" },
+      { id: "wep_pulse", type: "weapon", price: 0, ar: "مدفع النبض الأساسي", en: "Basic Pulse Cannon", icon: "🔫" },
+      { id: "wep_plasma", type: "weapon", price: 400, ar: "مدفع البلازما الثلاثي", en: "Triple Plasma Blaster", icon: "⚡" },
+      { id: "box_lucky", type: "box", price: 250, ar: "صندوق الحظ الملكي", en: "Royal Mystery Box", icon: "🎁" }
+    ];
+
+    const DEFAULT_STATE = {
+      lang: localStorage.getItem("nexus_lang") || "ar",
+      user: "Guest",
+      coins: 500,
+      gems: 50,
+      owned: ["ship_falcon", "wep_pulse"],
+      equippedShip: "ship_falcon",
+      equippedWeapon: "wep_pulse",
+      tx: []
+    };
+
+    let state = loadState();
+    let currentCat = "all";
+    let loopController = { raf: null, intervals: [], timeouts: [], keyHandler: null };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("nexus_arcade_state_v1");
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("nexus_arcade_state_v1", JSON.stringify(state));
+      localStorage.setItem("nexus_lang", state.lang);
+      renderHUD();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function awardCoins(amount, reason = "Game Reward") {
+      if (amount <= 0) return;
+      state.coins += amount;
+      saveState();
+      showToast(state.lang === "ar" ? `+${amount} عملة ذهبية (${reason})` : `+${amount} Coins (${reason})`);
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      applyLanguage();
+      saveState();
+      renderGames();
+      renderStoreAndBag();
+      renderTransactions();
+    }
+
+    function applyLanguage() {
+      const dict = I18N[state.lang];
+      const root = document.getElementById("htmlRoot");
+      root.lang = dict.lang;
+      root.dir = dict.dir;
+      document.title = dict.pageTitle;
+      document.getElementById("langToggleBtn").textContent = state.lang === "ar" ? "English" : "العربية";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tabs .btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      if (tab === "store") renderStoreAndBag();
+      if (tab === "wallet") { updatePackInfo(); renderTransactions(); }
+      if (tab === "account") renderAccount();
+    }
+
+    function renderHUD() {
+      document.getElementById("uiCoins").textContent = state.coins;
+      document.getElementById("uiGems").textContent = state.gems;
+      document.getElementById("uiUserBadge").textContent = state.user;
+      const ship = STORE_ITEMS.find(i => i.id === state.equippedShip);
+      const wep = STORE_ITEMS.find(i => i.id === state.equippedWeapon);
+      const sName = ship ? (state.lang === "ar" ? ship.ar : ship.en) : "";
+      const wName = wep ? (state.lang === "ar" ? wep.ar : wep.en) : "";
+      document.getElementById("equippedSummary").textContent = `${sName} + ${wName}`;
+    }
+
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll("#categoryFilters .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGames();
+    }
+
+    function renderGames() {
+      const q = (document.getElementById("gameSearch").value || "").trim().toLowerCase();
+      const grid = document.getElementById("gamesGrid");
+      const dict = I18N[state.lang];
+
+      const filtered = GAMES_LIST.filter(g => {
+        const catOk = currentCat === "all" || g.cat === currentCat;
+        const text = `${g.ar} ${g.en} ${g.descAr} ${g.descEn}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span style="font-size:1.7rem;">${g.icon}</span>
+              <span class="badge ${g.cat === 'famous' ? 'famous' : ''}">${g.cat.toUpperCase()}</span>
+            </div>
+            <h3 style="margin-top:8px;">${state.lang === "ar" ? g.ar : g.en}</h3>
+            <p class="muted" style="margin-top:4px;">${state.lang === "ar" ? g.descAr : g.descEn}</p>
+          </div>
+          <button class="btn active" onclick="launchGame('${g.id}')">${dict.playBtn}</button>
+        </div>
+      `).join("");
+    }
+
+    function cleanupGameLoop() {
+      if (loopController.raf) cancelAnimationFrame(loopController.raf);
+      loopController.intervals.forEach(clearInterval);
+      loopController.timeouts.forEach(clearTimeout);
+      if (loopController.keyHandler) window.removeEventListener("keydown", loopController.keyHandler);
+      loopController = { raf: null, intervals: [], timeouts: [], keyHandler: null };
+    }
+
+    function closeGame() {
+      cleanupGameLoop();
+      document.getElementById("activeGameStage").style.display = "none";
+      document.getElementById("gameViewport").innerHTML = "";
+    }
+
+    function setScore(val) {
+      document.getElementById("gameScoreLabel").textContent = (state.lang === "ar" ? "النتيجة: " : "Score: ") + val;
+    }
+
+    function launchGame(id) {
+      cleanupGameLoop();
+      const g = GAMES_LIST.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("activeGameStage").style.display = "block";
+      document.getElementById("activeGameTitle").textContent = `${g.icon} ${state.lang === "ar" ? g.ar : g.en}`;
+      document.getElementById("activeGameDesc").textContent = state.lang === "ar" ? g.descAr : g.descEn;
+      setScore(0);
+      const vp = document.getElementById("gameViewport");
+      vp.innerHTML = "";
+      document.getElementById("activeGameStage").scrollIntoView({ behavior: "smooth" });
+
+      if (id === "pvz") runPvZ(vp);
+      else if (id === "sonic") runSonicSuite(vp);
+      else if (id === "mario") runMario(vp);
+      else if (id === "pacman") runPacMan(vp);
+      else if (id === "fruitninja") runFruitNinja(vp);
+      else if (id === "chromedino") runRunner(vp, "#eab308", "🦖", "🌵");
+      else if (id === "gravflip") runGravityFlip(vp);
+      else if (id === "eyehunter") runEyeHunter(vp);
+      else if (id === "vaultcrack") runVaultCracker(vp);
+      else if (id === "space") runSpaceShooter(vp);
+      else if (id === "snake") runSnake(vp);
+      else if (id === "tetris") runTetris(vp);
+      else if (id === "flappy") runFlappy(vp);
+      else if (id === "brick") runBrickBreaker(vp);
+      else if (id === "pong") runPong(vp);
+      else if (id === "g2048") run2048(vp);
+      else if (id === "xo") runXO(vp);
+      else if (id === "memory") runMemory(vp);
+      else if (id === "mines") runMinesweeper(vp);
+      else if (id === "simon") runSimon(vp);
+      else if (id === "racer") runRacer(vp);
+      else if (id === "clicker") runClicker(vp);
+      else if (id === "reflex") runReflex(vp);
+      else if (id === "rps") runRPS(vp);
+    }
+
+    // 1. Plants vs Zombies
+    function runPvZ(vp) {
+      let sun = 100, score = 0, selectedPlant = "sunflower";
+      const grid = Array(45).fill(null); // 5 rows x 9 cols
+      const zombies = Array(45).fill(0);
+
+      const bar = document.createElement("div");
+      bar.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; align-items:center;";
+      bar.innerHTML = `
+        <span class="pill" id="pvzSun">☀️ 100</span>
+        <button class="btn active" onclick="window._pvzPick('sunflower', this)">🌻 (50)</button>
+        <button class="btn" onclick="window._pvzPick('peashooter', this)">🌱 (100)</button>
+        <button class="btn" onclick="window._pvzPick('wallnut', this)">🥔 (50)</button>
+        <button class="btn" onclick="window._pvzPick('cherry', this)">🍒 (150)</button>
+        <button class="btn gold" onclick="window._pvzSunDrop()">+☀️25</button>
+      `;
+      vp.appendChild(bar);
+
+      const board = document.createElement("div");
+      board.className = "pvz-grid";
+      vp.appendChild(board);
+
+      const icons = { sunflower: "🌻", peashooter: "🌱", wallnut: "🥔", cherry: "🍒" };
+      const costs = { sunflower: 50, peashooter: 100, wallnut: 50, cherry: 150 };
+
+      window._pvzPick = (p, btn) => {
+        selectedPlant = p;
+        bar.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+      window._pvzSunDrop = () => { sun += 25; updateUi(); };
+
+      function updateUi() {
+        document.getElementById("pvzSun").textContent = `☀️ ${sun}`;
+        setScore(score);
+        board.innerHTML = "";
+        for (let i = 0; i < 45; i++) {
+          const cell = document.createElement("div");
+          cell.className = "pvz-cell";
+          if (zombies[i] > 0) cell.textContent = "🧟";
+          else if (grid[i]) cell.textContent = icons[grid[i]];
+          cell.onclick = () => {
+            if (zombies[i] > 0) {
+              zombies[i]--;
+              score += 15;
+              awardCoins(5, "PvZ");
+              updateUi();
+              return;
+            }
+            if (!grid[i] && sun >= costs[selectedPlant]) {
+              sun -= costs[selectedPlant];
+              grid[i] = selectedPlant;
+              if (selectedPlant === "cherry") {
+                grid[i] = null;
+                [i - 1, i + 1, i - 9, i + 9].forEach(n => { if (n >= 0 && n < 45) zombies[n] = 0; });
+                score += 25;
+              }
+              updateUi();
+            }
+          };
+          board.appendChild(cell);
+        }
+      }
+
+      updateUi();
+      loopController.intervals.push(setInterval(() => {
+        let suns = 0;
+        for (let i = 0; i < 45; i++) {
+          if (grid[i] === "sunflower") suns += 15;
+          if (grid[i] === "peashooter") {
+            const row = Math.floor(i / 9);
+            for (let c = (i % 9) + 1; c < 9; c++) {
+              const idx = row * 9 + c;
+              if (zombies[idx] > 0) {
+                zombies[idx]--;
+                score += 10;
+                if (zombies[idx] <= 0) { zombies[idx] = 0; awardCoins(5, "PvZ"); }
+                break;
+              }
+            }
+          }
+        }
+        sun += suns;
+        updateUi();
+      }, 2200));
+
+      loopController.intervals.push(setInterval(() => {
+        const row = Math.floor(Math.random() * 5);
+        const startIdx = row * 9 + 8;
+        zombies[startIdx] = (zombies[startIdx] || 0) + 2;
+        for (let i = 0; i < 45; i++) {
+          if (zombies[i] > 0 && i % 9 > 0) {
+            const left = i - 1;
+            if (!grid[left] && zombies[left] === 0) {
+              zombies[left] = zombies[i];
+              zombies[i] = 0;
+            } else if (grid[left] === "wallnut") {
+              grid[left] = null;
+            }
+          }
+        }
+        updateUi();
+      }, 2800));
+    }
+
+    // 2. Sonic 1 & 2 & 3 & CD Suite
+    function runSonicSuite(vp) {
+      const modes = [
+        { id: "s1", label: "Sonic 1 (Green Hill)", bg: "#0f294a", ground: "#16a34a", era: "Classic" },
+        { id: "s2", label: "Sonic 2 (Chemical Plant)", bg: "#1e1b4b", ground: "#38bdf8", era: "Turbo" },
+        { id: "s3", label: "Sonic 3 (Angel Island)", bg: "#132a22", ground: "#22c55e", era: "Insta-Shield" },
+        { id: "scd", label: "Sonic CD (Time Travel)", bg: "#2e1065", ground: "#c084fc", era: "PAST / FUTURE" }
+      ];
+      let mode = modes[0];
+      let timeEra = "PRESENT";
+      let y = 190, vy = 0, rings = 0, dist = 0;
+      const obstacles = [];
+
+      const bar = document.createElement("div");
+      bar.className = "sonic-bar";
+      modes.forEach((m, idx) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (idx === 0 ? " active" : "");
+        b.textContent = m.label;
+        b.onclick = () => {
+          mode = m;
+          bar.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+        };
+        bar.appendChild(b);
+      });
+
+      const ttBtn = document.createElement("button");
+      ttBtn.className = "btn gold";
+      ttBtn.textContent = "⏳ Time Post (Past / Future)";
+      ttBtn.onclick = () => {
+        timeEra = timeEra === "PAST" ? "FUTURE" : "PAST";
+        showToast(`Sonic CD Era: ${timeEra}`);
+      };
+      bar.appendChild(ttBtn);
+      vp.appendChild(bar);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 620; canvas.height = 250;
+      vp.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+
+      const jump = () => { if (y >= 188) vy = -11.5; };
+      canvas.onclick = jump;
+      loopController.keyHandler = (e) => { if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); jump(); } };
+      window.addEventListener("keydown", loopController.keyHandler);
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        if (frame % 75 === 0) obstacles.push({ x: 630, type: Math.random() > 0.45 ? "ring" : "spike" });
+        vy += 0.55;
+        y += vy;
+        if (y > 190) { y = 190; vy = 0; }
+
+        ctx.fillStyle = timeEra === "FUTURE" ? "#090d26" : mode.bg;
+        ctx.fillRect(0, 0, 620, 250);
+        ctx.fillStyle = mode.ground;
+        ctx.fillRect(0, 215, 620, 35);
+
+        ctx.font = "26px sans-serif";
+        ctx.fillText("🦔", 70, y + 20);
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i];
+          ob.x -= mode.id === "s2" ? 6.5 : 5;
+          ctx.fillText(ob.type === "ring" ? "💍" : "🔺", ob.x, 210);
+          if (Math.abs(ob.x - 75) < 24 && Math.abs(200 - y) < 28) {
+            if (ob.type === "ring") {
+              rings++;
+              dist += 10;
+              if (rings % 5 === 0) awardCoins(10, "Sonic Rings");
+            } else {
+              rings = Math.max(0, rings - 5);
+              dist = Math.max(0, dist - 15);
+            }
+            obstacles.splice(i, 1);
+            setScore(`Rings: ${rings} | Score: ${dist}`);
+          } else if (ob.x < -30) {
+            obstacles.splice(i, 1);
+          }
+        }
+        loopController.raf = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // Reusable Runner (Mario / Dino)
+    function runMario(vp) { runRunner(vp, "#1d4ed8", "🍄", "🟩"); }
+    function runRunner(vp, bg, playerIcon, enemyIcon) {
+      const c = document.createElement("canvas");
+      c.width = 580; c.height = 230;
+      vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let y = 175, vy = 0, score = 0, items = [];
+      const jump = () => { if (y >= 173) vy = -11; };
+      c.onclick = jump;
+      loopController.keyHandler = (e) => { if (e.code === "Space" || e.code === "ArrowUp") jump(); };
+      window.addEventListener("keydown", loopController.keyHandler);
+
+      let t = 0;
+      function loop() {
+        t++;
+        if (t % 80 === 0) items.push({ x: 590, kind: Math.random() > 0.35 ? "enemy" : "coin" });
+        vy += 0.55; y += vy;
+        if (y > 175) { y = 175; vy = 0; }
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 580, 230);
+        ctx.fillStyle = "#334155"; ctx.fillRect(0, 200, 580, 30);
+        ctx.font = "26px sans-serif";
+        ctx.fillText(playerIcon, 60, y + 22);
+        for (let i = items.length - 1; i >= 0; i--) {
+          items[i].x -= 5;
+          ctx.fillText(items[i].kind === "coin" ? "🪙" : enemyIcon, items[i].x, 198);
+          if (Math.abs(items[i].x - 65) < 22 && Math.abs(185 - y) < 25) {
+            if (items[i].kind === "coin") { score += 20; awardCoins(5, "Runner"); }
+            else score = Math.max(0, score - 10);
+            items.splice(i, 1);
+            setScore(score);
+          } else if (items[i].x < -25) {
+            score += 5;
+            setScore(score);
+            items.splice(i, 1);
+          }
+        }
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Pac-Man
+    function runPacMan(vp) {
+      const c = document.createElement("canvas");
+      c.width = 360; c.height = 360;
+      vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let px = 180, py = 180, score = 0;
+      let pellet = { x: 80, y: 80 };
+      const move = (dx, dy) => {
+        px = Math.max(20, Math.min(340, px + dx * 20));
+        py = Math.max(20, Math.min(340, py + dy * 20));
+        if (Math.hypot(px - pellet.x, py - pellet.y) < 24) {
+          score += 15;
+          awardCoins(5, "Pac-Man");
+          pellet = { x: 40 + Math.floor(Math.random() * 14) * 20, y: 40 + Math.floor(Math.random() * 14) * 20 };
+          setScore(score);
+        }
+        draw();
+      };
+      const draw = () => {
+        ctx.fillStyle = "#050814"; ctx.fillRect(0, 0, 360, 360);
+        ctx.font = "22px sans-serif";
+        ctx.fillText("🟡", px - 12, py + 8);
+        ctx.fillText("🍒", pellet.x - 10, pellet.y + 8);
+        ctx.fillText("👻", 300, 60);
+      };
+      draw();
+      const pad = document.createElement("div");
+      pad.innerHTML = `<button class="btn" onclick="window._pm(0,-1)">⬆️</button> <button class="btn" onclick="window._pm(-1,0)">⬅️</button> <button class="btn" onclick="window._pm(1,0)">➡️</button> <button class="btn" onclick="window._pm(0,1)">⬇️</button>`;
+      window._pm = move;
+      vp.appendChild(pad);
+    }
+
+    // Fruit Ninja
+    function runFruitNinja(vp) {
+      const c = document.createElement("canvas");
+      c.width = 480; c.height = 280;
+      vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let score = 0;
+      const fruits = ["🍉", "🍎", "🍊", "💣"];
+      let active = [];
+      c.onclick = (e) => {
+        const rect = c.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        for (let i = active.length - 1; i >= 0; i--) {
+          if (Math.hypot(mx - active[i].x, my - active[i].y) < 32) {
+            if (active[i].icon === "💣") { score = Math.max(0, score - 20); }
+            else { score += 10; awardCoins(5, "Fruit Ninja"); }
+            active.splice(i, 1);
+            setScore(score);
+          }
+        }
+      };
+      loopController.intervals.push(setInterval(() => {
+        active.push({ x: 50 + Math.random() * 380, y: 260, vy: -7 - Math.random() * 3, icon: fruits[Math.floor(Math.random() * fruits.length)] });
+      }, 900));
+      function draw() {
+        ctx.fillStyle = "#111827"; ctx.fillRect(0, 0, 480, 280);
+        ctx.font = "28px sans-serif";
+        for (let i = active.length - 1; i >= 0; i--) {
+          active[i].y += active[i].vy;
+          active[i].vy += 0.18;
+          ctx.fillText(active[i].icon, active[i].x, active[i].y);
+          if (active[i].y > 300) active.splice(i, 1);
+        }
+        loopController.raf = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Gravity Flip
+    function runGravityFlip(vp) {
+      const c = document.createElement("canvas");
+      c.width = 540; c.height = 220;
+      vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let grav = 1, py = 170, score = 0, wallX = 520, gapTop = true;
+      const flip = () => { grav *= -1; };
+      c.onclick = flip;
+      loopController.keyHandler = (e) => { if (e.code === "Space") flip(); };
+      window.addEventListener("keydown", loopController.keyHandler);
+      function tick() {
+        py += grav * 6;
+        if (py > 180) py = 180;
+        if (py < 20) py = 20;
+        wallX -= 5;
+        if (wallX < -20) {
+          wallX = 540; gapTop = Math.random() > 0.5; score += 10; awardCoins(5, "Gravity"); setScore(score);
+        }
+        if (Math.abs(wallX - 70) < 20 && ((gapTop && py < 90) || (!gapTop && py > 120))) {
+          score = Math.max(0, score - 10); setScore(score);
+        }
+        ctx.fillStyle = "#090d1a"; ctx.fillRect(0, 0, 540, 220);
+        ctx.fillStyle = "#a855f7"; ctx.fillRect(wallX, gapTop ? 0 : 130, 24, 90);
+        ctx.font = "24px sans-serif"; ctx.fillText("🌀", 60, py + 8);
+        loopController.raf = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // Eye Hunter
+    function runEyeHunter(vp) {
+      let score = 0;
+      const box = document.createElement("div");
+      box.style.cssText = "position:relative; width:460px; max-width:100%; height:250px; background:#090d18; border:1px solid var(--border); border-radius:10px; overflow:hidden;";
+      const btn = document.createElement("button");
+      btn.textContent = "👁️";
+      btn.style.cssText = "position:absolute; font-size:2rem; background:none; border:none; cursor:pointer;";
+      btn.onclick = () => { score += 15; awardCoins(5, "Eye Hunter"); setScore(score); moveEye(); };
+      const moveEye = () => {
+        btn.style.left = Math.random() * 390 + "px";
+        btn.style.top = Math.random() * 190 + "px";
+      };
+      box.appendChild(btn); vp.appendChild(box); moveEye();
+      loopController.intervals.push(setInterval(moveEye, 1100));
+    }
+
+    // Vault Cracker
+    function runVaultCracker(vp) {
+      let pos = 0, dir = 1, score = 0;
+      const c = document.createElement("canvas"); c.width = 420; c.height = 90; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      const crackBtn = document.createElement("button");
+      crackBtn.className = "btn success"; crackBtn.textContent = "🔓 Crack Lock";
+      crackBtn.onclick = () => {
+        if (pos > 160 && pos < 250) { score += 25; awardCoins(10, "Vault"); showToast("Unlocked!"); }
+        else { score = Math.max(0, score - 10); }
+        setScore(score);
+      };
+      vp.appendChild(crackBtn);
+      function draw() {
+        pos += dir * 5;
+        if (pos > 400 || pos < 10) dir *= -1;
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 420, 90);
+        ctx.fillStyle = "rgba(34,197,94,0.35)"; ctx.fillRect(160, 20, 90, 50);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(pos, 10, 8, 70);
+        loopController.raf = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Space Shooter (uses equipped ship & weapon)
+    function runSpaceShooter(vp) {
+      const c = document.createElement("canvas"); c.width = 480; c.height = 300; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let sx = 220, score = 0;
+      const bullets = [], enemies = [];
+      const shipEmoji = state.equippedShip === "ship_viper" ? "🚀" : "🛸";
+      const triple = state.equippedWeapon === "wep_plasma";
+
+      const shoot = () => {
+        if (triple) {
+          bullets.push({ x: sx + 10, y: 250, dx: 0 });
+          bullets.push({ x: sx + 10, y: 250, dx: -1.8 });
+          bullets.push({ x: sx + 10, y: 250, dx: 1.8 });
+        } else {
+          bullets.push({ x: sx + 10, y: 250, dx: 0 });
+        }
+      };
+
+      c.onmousemove = (e) => {
+        const r = c.getBoundingClientRect();
+        sx = Math.max(10, Math.min(440, e.clientX - r.left - 14));
+      };
+      c.onclick = shoot;
+
+      loopController.intervals.push(setInterval(() => enemies.push({ x: 20 + Math.random() * 420, y: -10 }), 950));
+      loopController.intervals.push(setInterval(shoot, 420));
+
+      function loop() {
+        ctx.fillStyle = "#050814"; ctx.fillRect(0, 0, 480, 300);
+        ctx.font = "24px sans-serif"; ctx.fillText(shipEmoji, sx, 270);
+        ctx.fillStyle = triple ? "#22d3ee" : "#facc15";
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          bullets[i].y -= 7; bullets[i].x += bullets[i].dx;
+          ctx.fillRect(bullets[i].x, bullets[i].y, 4, 12);
+          if (bullets[i].y < 0) bullets.splice(i, 1);
+        }
+        for (let j = enemies.length - 1; j >= 0; j--) {
+          enemies[j].y += 2.6;
+          ctx.fillText("👾", enemies[j].x, enemies[j].y);
+          for (let i = bullets.length - 1; i >= 0; i--) {
+            if (Math.hypot(bullets[i].x - enemies[j].x - 10, bullets[i].y - enemies[j].y) < 22) {
+              enemies.splice(j, 1); bullets.splice(i, 1);
+              score += 15; awardCoins(5, "Space"); setScore(score);
+              break;
+            }
+          }
+        }
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Snake
+    function runSnake(vp) {
+      const c = document.createElement("canvas"); c.width = 360; c.height = 360; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let snake = [{ x: 180, y: 180 }], dir = { x: 20, y: 0 }, food = { x: 100, y: 100 }, score = 0;
+      const setDir = (x, y) => { if (dir.x !== -x * 20 && dir.y !== -y * 20) dir = { x: x * 20, y: y * 20 }; };
+      window._snDir = setDir;
+      const pad = document.createElement("div");
+      pad.innerHTML = `<button class="btn" onclick="window._snDir(0,-1)">⬆️</button> <button class="btn" onclick="window._snDir(-1,0)">⬅️</button> <button class="btn" onclick="window._snDir(1,0)">➡️</button> <button class="btn" onclick="window._snDir(0,1)">⬇️</button>`;
+      vp.appendChild(pad);
+
+      loopController.intervals.push(setInterval(() => {
+        const head = { x: (snake[0].x + dir.x + 360) % 360, y: (snake[0].y + dir.y + 360) % 360 };
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10; awardCoins(5, "Snake"); setScore(score);
+          food = { x: Math.floor(Math.random() * 18) * 20, y: Math.floor(Math.random() * 18) * 20 };
+        } else {
+          snake.pop();
+        }
+        ctx.fillStyle = "#060b16"; ctx.fillRect(0, 0, 360, 360);
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(food.x, food.y, 18, 18);
+        ctx.fillStyle = "#22c55e";
+        snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
+      }, 150));
+    }
+
+    // Tetris Lite
+    function runTetris(vp) {
+      const c = document.createElement("canvas"); c.width = 200; c.height = 320; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let bx = 80, by = 0, score = 0;
+      const ctrl = document.createElement("div");
+      ctrl.innerHTML = `<button class="btn" onclick="window._tMove(-20)">⬅️</button> <button class="btn" onclick="window._tMove(20)">➡️</button>`;
+      window._tMove = (d) => { bx = Math.max(0, Math.min(180, bx + d)); };
+      vp.appendChild(ctrl);
+      loopController.intervals.push(setInterval(() => {
+        by += 20;
+        if (by >= 300) { by = 0; bx = Math.floor(Math.random() * 10) * 20; score += 10; awardCoins(5, "Tetris"); setScore(score); }
+        ctx.fillStyle = "#090d18"; ctx.fillRect(0, 0, 200, 320);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(bx, by, 18, 18);
+      }, 240));
+    }
+
+    // Flappy
+    function runFlappy(vp) {
+      const c = document.createElement("canvas"); c.width = 420; c.height = 260; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let y = 120, vy = 0, pipeX = 420, gapY = 90, score = 0;
+      const flap = () => { vy = -7.5; };
+      c.onclick = flap;
+      function loop() {
+        vy += 0.42; y += vy;
+        if (y > 235) { y = 235; vy = 0; }
+        if (y < 0) y = 0;
+        pipeX -= 4;
+        if (pipeX < -30) { pipeX = 420; gapY = 40 + Math.random() * 110; score += 10; awardCoins(5, "Flappy"); setScore(score); }
+        ctx.fillStyle = "#0b132b"; ctx.fillRect(0, 0, 420, 260);
+        ctx.fillStyle = "#22c55e";
+        ctx.fillRect(pipeX, 0, 30, gapY);
+        ctx.fillRect(pipeX, gapY + 75, 30, 260);
+        ctx.font = "22px sans-serif"; ctx.fillText("🐦", 70, y + 10);
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Brick Breaker
+    function runBrickBreaker(vp) {
+      const c = document.createElement("canvas"); c.width = 420; c.height = 260; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let px = 170, bx = 210, by = 150, dx = 3, dy = -3, score = 0;
+      const bricks = Array.from({ length: 18 }, (_, i) => ({ x: 20 + (i % 6) * 64, y: 20 + Math.floor(i / 6) * 24, alive: true }));
+      c.onmousemove = (e) => { px = Math.max(0, Math.min(340, e.clientX - c.getBoundingClientRect().left - 40)); };
+      function loop() {
+        bx += dx; by += dy;
+        if (bx < 0 || bx > 410) dx *= -1;
+        if (by < 0) dy *= -1;
+        if (by > 235 && bx > px && bx < px + 80) dy = -Math.abs(dy);
+        if (by > 265) { bx = 210; by = 150; dy = -3; }
+        bricks.forEach(b => {
+          if (b.alive && bx > b.x && bx < b.x + 56 && by > b.y && by < b.y + 16) {
+            b.alive = false; dy *= -1; score += 10; awardCoins(5, "Brick"); setScore(score);
+          }
+        });
+        ctx.fillStyle = "#070c18"; ctx.fillRect(0, 0, 420, 260);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(px, 240, 80, 10);
+        ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+        bricks.forEach(b => { if (b.alive) { ctx.fillStyle = "#a855f7"; ctx.fillRect(b.x, b.y, 56, 16); } });
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Pong
+    function runPong(vp) {
+      const c = document.createElement("canvas"); c.width = 440; c.height = 240; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let py = 90, ay = 90, bx = 220, by = 120, dx = 3.5, dy = 2.5, score = 0;
+      c.onmousemove = (e) => { py = Math.max(0, Math.min(180, e.clientY - c.getBoundingClientRect().top - 30)); };
+      function loop() {
+        bx += dx; by += dy;
+        if (by < 0 || by > 232) dy *= -1;
+        ay += Math.sign(by - (ay + 30)) * 2.6;
+        if (bx < 24 && by > py && by < py + 60) { dx = Math.abs(dx); score += 10; awardCoins(5, "Pong"); setScore(score); }
+        if (bx > 410 && by > ay && by < ay + 60) dx = -Math.abs(dx);
+        if (bx < 0 || bx > 440) { bx = 220; by = 120; }
+        ctx.fillStyle = "#080d1a"; ctx.fillRect(0, 0, 440, 240);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(10, py, 10, 60);
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(420, ay, 10, 60);
+        ctx.fillStyle = "#fff"; ctx.fillRect(bx, by, 8, 8);
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // 2048
+    function run2048(vp) {
+      let board = Array(16).fill(0), score = 0;
+      const spawn = () => {
+        const empty = board.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+        if (empty.length) board[empty[Math.floor(Math.random() * empty.length)]] = Math.random() > 0.2 ? 2 : 4;
+      };
+      spawn(); spawn();
+      const grid = document.createElement("div");
+      grid.style.cssText = "display:grid; grid-template-columns:repeat(4,64px); gap:6px;";
+      vp.appendChild(grid);
+      const mergeLine = (line) => {
+        let arr = line.filter(x => x);
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i + 1]) { arr[i] *= 2; score += arr[i]; arr[i + 1] = 0; }
+        }
+        arr = arr.filter(x => x);
+        while (arr.length < 4) arr.push(0);
+        return arr;
+      };
+      window._m2048 = (dir) => {
+        for (let r = 0; r < 4; r++) {
+          const row = [board[r * 4], board[r * 4 + 1], board[r * 4 + 2], board[r * 4 + 3]];
+          const next = dir === "L" ? mergeLine(row) : mergeLine(row.reverse()).reverse();
+          next.forEach((v, c) => board[r * 4 + c] = v);
+        }
+        spawn();
+        if (score > 0 && score % 32 === 0) awardCoins(10, "2048");
+        draw();
+      };
+      const ctrl = document.createElement("div");
+      ctrl.innerHTML = `<button class="btn" onclick="window._m2048('L')">⬅️</button> <button class="btn" onclick="window._m2048('R')">➡️</button>`;
+      vp.appendChild(ctrl);
+      const draw = () => {
+        setScore(score);
+        grid.innerHTML = board.map(v => `<div style="width:64px;height:64px;background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:${v ? '#38bdf8' : '#475569'};">${v || ''}</div>`).join("");
+      };
+      draw();
+    }
+
+    // XO
+    function runXO(vp) {
+      let b = Array(9).fill(""), score = 0;
+      const box = document.createElement("div");
+      box.style.cssText = "display:grid; grid-template-columns:repeat(3,72px); gap:6px;";
+      vp.appendChild(box);
+      const draw = () => {
+        box.innerHTML = "";
+        b.forEach((v, i) => {
+          const btn = document.createElement("button");
+          btn.className = "btn"; btn.style.cssText = "height:72px;font-size:1.5rem;";
+          btn.textContent = v;
+          btn.onclick = () => {
+            if (!b[i]) {
+              b[i] = "❌";
+              const empty = b.map((x, idx) => x === "" ? idx : -1).filter(x => x >= 0);
+              if (empty.length) b[empty[0]] = "⭕";
+              score += 10; awardCoins(5, "XO"); setScore(score);
+              if (b.every(x => x)) b = Array(9).fill("");
+              draw();
+            }
+          };
+          box.appendChild(btn);
+        });
+      };
+      draw();
+    }
+
+    // Memory
+    function runMemory(vp) {
+      const icons = ["🔥", "⚡", "💎", "👑", "🔥", "⚡", "💎", "👑"].sort(() => Math.random() - 0.5);
+      let open = [], matched = [], score = 0;
+      const grid = document.createElement("div");
+      grid.style.cssText = "display:grid; grid-template-columns:repeat(4,64px); gap:8px;";
+      vp.appendChild(grid);
+      const draw = () => {
+        grid.innerHTML = "";
+        icons.forEach((ic, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "btn"; btn.style.cssText = "height:64px;font-size:1.4rem;";
+          btn.textContent = open.includes(idx) || matched.includes(idx) ? ic : "❓";
+          btn.onclick = () => {
+            if (open.length < 2 && !open.includes(idx) && !matched.includes(idx)) {
+              open.push(idx); draw();
+              if (open.length === 2) {
+                if (icons[open[0]] === icons[open[1]]) {
+                  matched.push(...open); score += 20; awardCoins(10, "Memory"); setScore(score);
+                }
+                setTimeout(() => { open = []; draw(); }, 500);
+              }
+            }
+          };
+          grid.appendChild(btn);
+        });
+      };
+      draw();
+    }
+
+    // Minesweeper Lite
+    function runMinesweeper(vp) {
+      const mines = new Set([2, 7, 11]);
+      let score = 0;
+      const grid = document.createElement("div");
+      grid.style.cssText = "display:grid; grid-template-columns:repeat(4,58px); gap:6px;";
+      vp.appendChild(grid);
+      for (let i = 0; i < 16; i++) {
+        const btn = document.createElement("button");
+        btn.className = "btn"; btn.style.height = "58px"; btn.textContent = "◻️";
+        btn.onclick = () => {
+          if (mines.has(i)) { btn.textContent = "💣"; score = Math.max(0, score - 10); }
+          else { btn.textContent = "✅"; score += 10; awardCoins(5, "Mines"); }
+          setScore(score);
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    // Simon
+    function runSimon(vp) {
+      const colors = ["#ef4444", "#22c55e", "#3b82f6", "#eab308"];
+      let seq = [Math.floor(Math.random() * 4)], score = 0;
+      const box = document.createElement("div");
+      box.style.cssText = "display:grid; grid-template-columns:repeat(2,80px); gap:10px;";
+      const flash = () => {
+        const idx = seq[seq.length - 1];
+        const el = box.children[idx];
+        el.style.filter = "brightness(2)";
+        setTimeout(() => el.style.filter = "", 400);
+      };
+      colors.forEach((col, i) => {
+        const b = document.createElement("button");
+        b.style.cssText = `height:80px; background:${col}; border:none; border-radius:12px; cursor:pointer;`;
+        b.onclick = () => {
+          score += 10; awardCoins(5, "Simon"); setScore(score);
+          seq.push(Math.floor(Math.random() * 4));
+          flash();
+        };
+        box.appendChild(b);
+      });
+      vp.appendChild(box);
+      flash();
+    }
+
+    // Racer
+    function runRacer(vp) {
+      const c = document.createElement("canvas"); c.width = 320; c.height = 280; vp.appendChild(c);
+      const ctx = c.getContext("2d");
+      let carX = 140, score = 0, enemy = { x: 140, y: -20 };
+      c.onmousemove = (e) => { carX = Math.max(20, Math.min(270, e.clientX - c.getBoundingClientRect().left - 15)); };
+      function loop() {
+        enemy.y += 5;
+        if (enemy.y > 290) { enemy.y = -20; enemy.x = 20 + Math.random() * 250; score += 10; awardCoins(5, "Racer"); setScore(score); }
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, 320, 280);
+        ctx.font = "26px sans-serif";
+        ctx.fillText("🏎️", carX, 240);
+        ctx.fillText("🚕", enemy.x, enemy.y);
+        loopController.raf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Clicker
+    function runClicker(vp) {
+      let clicks = 0;
+      const btn = document.createElement("button");
+      btn.className = "btn gold";
+      btn.style.cssText = "font-size:1.3rem; padding:18px 28px;";
+      btn.textContent = "⛏️ MINE GOLD";
+      btn.onclick = () => {
+        clicks++;
+        setScore(clicks);
+        if (clicks % 5 === 0) awardCoins(10, "Gold Clicker");
+      };
+      vp.appendChild(btn);
+    }
+
+    // Reflex
+    function runReflex(vp) {
+      let ready = false, startT = 0;
+      const pad = document.createElement("button");
+      pad.className = "btn danger";
+      pad.style.cssText = "width:280px; height:140px; font-size:1.1rem;";
+      pad.textContent = "Wait for GREEN...";
+      loopController.timeouts.push(setTimeout(() => {
+        ready = true; startT = performance.now();
+        pad.className = "btn success"; pad.textContent = "CLICK NOW!";
+      }, 1400 + Math.random() * 1400));
+      pad.onclick = () => {
+        if (ready) {
+          const ms = Math.round(performance.now() - startT);
+          setScore(ms + " ms");
+          awardCoins(15, "Reflex");
+          ready = false; pad.className = "btn"; pad.textContent = "Done! Close & reopen for another round.";
+        }
+      };
+      vp.appendChild(pad);
+    }
+
+    // Rock Paper Scissors
+    function runRPS(vp) {
+      let score = 0;
+      const moves = ["🪨", "📄", "✂️"];
+      const row = document.createElement("div");
+      row.style.display = "flex"; row.style.gap = "10px";
+      moves.forEach((m, i) => {
+        const b = document.createElement("button");
+        b.className = "btn"; b.style.fontSize = "1.6rem"; b.textContent = m;
+        b.onclick = () => {
+          const ai = Math.floor(Math.random() * 3);
+          const win = (i === 0 && ai === 2) || (i === 1 && ai === 0) || (i === 2 && ai === 1);
+          if (win) { score += 15; awardCoins(10, "RPS Win"); showToast(`You ${m} vs AI ${moves[ai]} — Win!`); }
+          else { showToast(`You ${m} vs AI ${moves[ai]}`); }
+          setScore(score);
+        };
+        row.appendChild(b);
+      });
+      vp.appendChild(row);
+    }
+
+    // Store & Bag
+    function renderStoreAndBag() {
+      const dict = I18N[state.lang];
+      const grid = document.getElementById("storeGrid");
+      grid.innerHTML = STORE_ITEMS.map(item => {
+        const owned = state.owned.includes(item.id) && item.type !== "box";
+        return `
+          <div class="card">
+            <div>
+              <div style="font-size:1.8rem;">${item.icon}</div>
+              <h3 style="margin-top:6px;">${state.lang === "ar" ? item.ar : item.en}</h3>
+              <p class="muted">${item.price === 0 ? "FREE" : item.price + " 🪙"}</p>
+            </div>
+            <button class="btn ${owned ? '' : 'gold'}" onclick="buyItem('${item.id}')" ${owned ? 'disabled' : ''}>
+              ${owned ? dict.equippedBtn : dict.buyBtn}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const bag = document.getElementById("inventoryBox");
+      const equippables = STORE_ITEMS.filter(i => state.owned.includes(i.id) && (i.type === "ship" || i.type === "weapon"));
+      bag.innerHTML = `<div style="display:flex; flex-wrap:wrap; gap:10px;">` + equippables.map(item => {
+        const isEq = state.equippedShip === item.id || state.equippedWeapon === item.id;
+        return `
+          <button class="btn ${isEq ? 'active' : ''}" onclick="equipItem('${item.id}', '${item.type}')">
+            ${item.icon} ${state.lang === "ar" ? item.ar : item.en} (${isEq ? dict.equippedBtn : dict.equipBtn})
+          </button>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function buyItem(id) {
+      const item = STORE_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (state.coins < item.price) {
+        showToast(state.lang === "ar" ? "العملات الذهبية غير كافية" : "Not enough coins");
+        return;
+      }
+      state.coins -= item.price;
+      if (item.type === "box") {
+        const bonus = 150 + Math.floor(Math.random() * 250);
+        state.coins += bonus;
+        showToast(`🎁 +${bonus} Coins!`);
+      } else {
+        if (!state.owned.includes(id)) state.owned.push(id);
+        equipItem(id, item.type);
+      }
+      state.tx.unshift({
+        type: state.lang === "ar" ? item.ar : item.en,
+        method: "Coins",
+        ref: "STORE-" + Date.now().toString().slice(-5),
+        amount: `-${item.price} 🪙`
+      });
+      saveState();
+      renderStoreAndBag();
+    }
+
+    function equipItem(id, type) {
+      if (type === "ship") state.equippedShip = id;
+      if (type === "weapon") state.equippedWeapon = id;
+      saveState();
+      renderStoreAndBag();
+    }
+
+    // Wallet & BenefitPay
+    function updatePackInfo() {
+      const [, bhd] = document.getElementById("gemPackSelect").value.split("|");
+      document.getElementById("packAmountDisplay").textContent = `${bhd} BHD`;
+    }
+
+    function copyIban() {
+      const iban = document.getElementById("ibanValue").textContent;
+      navigator.clipboard?.writeText(iban);
+      showToast(state.lang === "ar" ? "تم نسخ رقم الآيبان: " + iban : "Copied IBAN: " + iban);
+    }
+
+    function confirmTopup() {
+      const [gemsStr, bhdStr] = document.getElementById("gemPackSelect").value.split("|");
+      const gems = Number(gemsStr);
+      const method = document.getElementById("payMethod").value;
+      const ref = (document.getElementById("txRefInput").value || "").trim() || ("BNF-" + Date.now().toString().slice(-6));
+
+      state.gems += gems;
+      state.tx.unshift({
+        type: `+${gems} 💎`,
+        method,
+        ref,
+        amount: `${bhdStr} BHD`
+      });
+      document.getElementById("txRefInput").value = "";
+      saveState();
+      renderTransactions();
+      showToast(state.lang === "ar" ? `تمت إضافة ${gems} جوهرة بنجاح!` : `Added ${gems} gems successfully!`);
+    }
+
+    function convertGemsToCoins() {
+      const g = Math.max(10, Number(document.getElementById("convertGemsInput").value) || 10);
+      if (state.gems < g) {
+        showToast(state.lang === "ar" ? "رصيد الجواهر غير كافٍ" : "Not enough gems");
+        return;
+      }
+      const gainedCoins = g * 10;
+      state.gems -= g;
+      state.coins += gainedCoins;
+      state.tx.unshift({
+        type: `-${g} 💎 → +${gainedCoins} 🪙`,
+        method: "Wallet Convert",
+        ref: "CNV-" + Date.now().toString().slice(-5),
+        amount: `${gainedCoins} 🪙`
+      });
+      saveState();
+      renderTransactions();
+      showToast(`+${gainedCoins} 🪙`);
+    }
+
+    function renderTransactions() {
+      const body = document.getElementById("txHistoryBody");
+      body.innerHTML = state.tx.slice(0, 12).map(t => `
+        <tr>
+          <td>${t.type}</td>
+          <td>${t.method}</td>
+          <td><code>${t.ref}</code></td>
+          <td>${t.amount}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="muted">—</td></tr>`;
+    }
+
+    // Account
+    function registerAccount() {
+      const u = (document.getElementById("authUsername").value || "").trim();
+      if (!u) return;
+      state.user = u;
+      state.coins += 500;
+      state.gems += 50;
+      saveState();
+      renderAccount();
+      showToast(state.lang === "ar" ? "تم إنشاء الحساب وإضافة المكافأة الترحيبية!" : "Account created with welcome bonus!");
+    }
+
+    function loginAccount() {
+      const u = (document.getElementById("authUsername").value || "").trim();
+      if (!u) return;
+      state.user = u;
+      saveState();
+      renderAccount();
+      showToast(state.lang === "ar" ? "تم تسجيل الدخول: " + u : "Logged in as " + u);
+    }
+
+    function logoutAccount() {
+      state.user = "Guest";
+      saveState();
+      renderAccount();
+    }
+
+    function renderAccount() {
+      document.getElementById("profName").textContent = state.user;
+      document.getElementById("profCoins").textContent = state.coins;
+      document.getElementById("profGems").textContent = state.gems;
+      document.getElementById("profOwned").textContent = state.owned.length;
+    }
+
+    // Init
+    applyLanguage();
+    renderHUD();
+    renderGames();
+    renderStoreAndBag();
+    updatePackInfo();
+    renderTransactions();
+    renderAccount();
+  </script>
+</body>
+</html>
